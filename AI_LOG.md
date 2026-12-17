@@ -30,3 +30,15 @@ validation, proper status codes and a central error handler.
 
 **Outcome:**
 Working REST API connected to MongoDB, tested manually.
+## Entry 2: React frontend
+
+**What I asked Code0:** Build a React + Vite UI for the tracker with axios, add/edit/delete,
+status filter, stats cards, validation, and loading/error states.
+
+**What Code0 did:** Produced a plan I reviewed and approved, built the components, and ran
+its own build and lint (one set-state-in-effect warning).
+
+**What I verified myself:** Tested add, edit, delete, filter, stats and form validation in
+the browser with the backend running; refreshed the page to confirm data persists in MongoDB.
+
+**Outcome:** Working full-stack app.
