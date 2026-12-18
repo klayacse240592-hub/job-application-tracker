@@ -48,3 +48,11 @@ the browser with the backend running; refreshed the page to confirm data persist
 **Code0 did:** Updated model, validation, form and the loading effect; ran build and lint (no warnings).
 **I verified:** 150-char input blocked in UI, direct API call returned 400 with a field message, lint clean, add/edit/delete/filter still work.
 **Outcome:** Safer input handling, clean lint.
+## Entry 4: API tests (Jest + Supertest)
+
+**Asked:** Add automated tests for all endpoints using an isolated database.
+**Code0 did:** Installed Jest, Supertest and mongodb-memory-server (after I approved), wrote 9 tests, added an `npm test` script.
+**Problem I hit:** The first run failed 9/9 and Jest warned it did not exit. The log showed MongoDB 7.0.24 was still downloading for mongodb-memory-server.
+**How I fixed it:** Re-ran after the binary finished downloading. The second run passed 9/9 in about 14 s with a clean exit.
+**I verified:** Ran `npm test` myself, 9/9 passing; tests use an in-memory DB, not my Atlas data; read each test.
+**Outcome:** Repeatable test suite covering CRUD, filter, stats and error cases.
