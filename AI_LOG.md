@@ -42,3 +42,9 @@ its own build and lint (one set-state-in-effect warning).
 the browser with the backend running; refreshed the page to confirm data persists in MongoDB.
 
 **Outcome:** Working full-stack app.
+## Entry 3: Input limits and lint fix
+
+**Asked:** Add max lengths (company/role 100, notes 500) in model, API validation and form; fix the set-state-in-effect lint warning.
+**Code0 did:** Updated model, validation, form and the loading effect; ran build and lint (no warnings).
+**I verified:** 150-char input blocked in UI, direct API call returned 400 with a field message, lint clean, add/edit/delete/filter still work.
+**Outcome:** Safer input handling, clean lint.

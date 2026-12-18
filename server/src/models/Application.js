@@ -8,11 +8,13 @@ const applicationSchema = new mongoose.Schema(
       type: String,
       required: [true, "Company is required"],
       trim: true,
+      maxlength: [100, "Company must be 100 characters or fewer"],
     },
     role: {
       type: String,
       required: [true, "Role is required"],
       trim: true,
+      maxlength: [100, "Role must be 100 characters or fewer"],
     },
     status: {
       type: String,
@@ -26,6 +28,7 @@ const applicationSchema = new mongoose.Schema(
     notes: {
       type: String,
       default: "",
+      maxlength: [500, "Notes must be 500 characters or fewer"],
     },
   },
   { timestamps: true }

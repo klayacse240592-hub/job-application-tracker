@@ -27,6 +27,8 @@ function App() {
   const [error, setError] = useState('')
 
   const loadData = useCallback(async () => {
+    setLoading(true)
+    setError('')
     try {
       const [applicationData, statsData] = await Promise.all([
         getApplications(filter),
@@ -43,14 +45,12 @@ function App() {
 
   useEffect(() => {
     // Load external API data on mount and whenever the status filter changes.
-    // oxlint-disable-next-line react(set-state-in-effect)
-    loadData()
+    const timer = setTimeout(loadData, 0)
+    return () => clearTimeout(timer)
   }, [loadData])
 
   async function handleSave(values) {
     setSaving(true)
-    setLoading(true)
-    setError('')
     try {
       if (editing) {
         await updateApplication(editing._id, values)
@@ -69,8 +69,6 @@ function App() {
   async function handleDelete(application) {
     if (!window.confirm(`Delete the application to ${application.company}?`)) return
 
-    setError('')
-    setLoading(true)
     try {
       await deleteApplication(application._id)
       if (editing?._id === application._id) setEditing(null)
@@ -106,8 +104,6 @@ function App() {
         <div className="alert" role="alert">
           <span>{error}</span>
           <button type="button" className="alert-retry" onClick={() => {
-            setLoading(true)
-            setError('')
             loadData()
           }}>Try again</button>
         </div>
@@ -139,8 +135,6 @@ function App() {
             <label className="filter-control">
               <span className="sr-only">Filter applications by status</span>
               <select value={filter} onChange={(event) => {
-                setLoading(true)
-                setError('')
                 setFilter(event.target.value)
               }}>
                 <option value="">All statuses</option>

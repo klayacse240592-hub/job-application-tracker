@@ -26,6 +26,13 @@ function validateApplicationInput(body, { partial = false } = {}) {
     }
   }
 
+  for (const [field, maxLength] of [["company", 100], ["role", 100], ["notes", 500]]) {
+    if (fields.includes(field) && typeof body[field] === "string" && body[field].length > maxLength) {
+      const label = field === "notes" ? "Notes" : field[0].toUpperCase() + field.slice(1);
+      return `${label} must be ${maxLength} characters or fewer`;
+    }
+  }
+
   if (fields.includes("status") && !APPLICATION_STATUSES.includes(body.status)) {
     return `Status must be one of: ${APPLICATION_STATUSES.join(", ")}`;
   }

@@ -62,11 +62,11 @@ function ApplicationForm({ application, onSubmit, onCancel, saving }) {
       <form onSubmit={submit} noValidate>
         <label className="field">
           <span>Company <span className="required">*</span></span>
-          <input name="company" value={values.company} onChange={updateField} placeholder="e.g. Northstar Labs" maxLength={120} required />
+          <input name="company" value={values.company} onChange={updateField} placeholder="e.g. Northstar Labs" maxLength={100} required />
         </label>
         <label className="field">
           <span>Role <span className="required">*</span></span>
-          <input name="role" value={values.role} onChange={updateField} placeholder="e.g. Product Designer" maxLength={120} required />
+          <input name="role" value={values.role} onChange={updateField} placeholder="e.g. Product Designer" maxLength={100} required />
         </label>
         <div className="field-row">
           <label className="field">
@@ -82,7 +82,7 @@ function ApplicationForm({ application, onSubmit, onCancel, saving }) {
         </div>
         <label className="field">
           <span>Notes <span className="field-optional">OPTIONAL</span></span>
-          <textarea name="notes" value={values.notes} onChange={updateField} placeholder="Anything you want to remember..." rows="3" maxLength={2000} />
+          <textarea name="notes" value={values.notes} onChange={updateField} placeholder="Anything you want to remember..." rows="3" maxLength={500} />
         </label>
 
         {validationError && <p className="form-error" role="alert">{validationError}</p>}
